@@ -1,14 +1,29 @@
 ---
-title: "Configuring Reina X Settings and Preferences"
+title: "Configuring Reina X Settings, Models, and Preferences"
 sidebarTitle: "Settings"
-description: "Customize Reina X behavior including AI model selection, response style, and application preferences through the settings panel."
+description: "Customize Reina X behavior including AI model selection, API key setup, response style, and application preferences through the settings panel."
 ---
 
 Reina X gives you control over how the assistant behaves, how the interface looks, and how your data is managed — all from a single settings panel. To open it, click the **gear icon** in the bottom-left corner of the sidebar, or use the keyboard shortcut `Ctrl` + `,` on Windows/Linux or `Cmd` + `,` on macOS. The settings panel opens as an overlay without interrupting your current conversation.
 
 ## Model Configuration
 
-You can change which AI model Reina X uses to generate responses at any time from the **Model** section of the settings panel.
+The AI model Reina X uses and the API key it authenticates with are configured through a `.env` file in your project directory. This is the primary way to set up and change your model provider.
+
+Create or edit the `.env` file at the root of your Reina X project directory and set the following values:
+
+```env
+AI_MODEL=gpt-4o
+AI_API_KEY=your-api-key-here
+```
+
+Restart the application with `python main.py` after saving the file for the new values to take effect.
+
+<Note>
+  Model availability depends on the API key you have configured. If you don't see the model you expect responding, verify your key and its associated permissions. See [API Keys](/configuration/api-keys) for instructions on adding or updating your key.
+</Note>
+
+You can also change the active model from within the app using the **Model** section of the settings panel.
 
 <Steps>
   <Step title="Open Settings">
@@ -24,12 +39,6 @@ You can change which AI model Reina X uses to generate responses at any time fro
     Click **Save**. The new model takes effect immediately for all subsequent messages in any conversation.
   </Step>
 </Steps>
-
-<Note>
-  Model availability depends on the API key you have configured. If you don't see the model you expect, verify your key and its associated permissions. See [API Keys](/configuration/api-keys) for instructions on adding or updating your key.
-</Note>
-
-You can also set the default model and other provider options through environment variables, which is useful for shared or automated setups. See [Environment Configuration](/configuration/environment) for the full list of supported variables.
 
 ## Appearance Settings
 
@@ -98,10 +107,6 @@ The following settings require a restart:
 
 - **Backend port** — if you change the port that the FastAPI backend listens on (default: `8000`)
 - **Startup behavior** — changes to whether Reina X launches at login or opens maximized
-- **Logging level** — adjustments to the verbosity of internal application logs
+- **Logging level** — adjustments to how much detail Reina X writes to its log output
 
-When a setting that requires a restart is changed, a yellow banner appears at the top of the settings panel reading **"Restart required for changes to take effect."** You can continue working normally and restart at a convenient time — the setting will activate as soon as you relaunch the app.
-
-<Tip>
-  For environment-level settings like API keys, base URLs, and model defaults, you can skip the settings panel entirely and configure Reina X through a `.env` file in your project directory. See [Environment Configuration](/configuration/environment) for a complete reference of all supported variables.
-</Tip>
+When a setting that requires a restart is changed, a yellow banner appears at the top of the settings panel reading **"Restart required for changes to take effect."** You can continue working normally and restart at a convenient time — the setting will activate as soon as you relaunch the app with `python main.py`.

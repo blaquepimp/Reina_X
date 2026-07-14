@@ -1,7 +1,7 @@
 ---
-title: "Reina X: AI Desktop Assistant for Local Use"
+title: "Introduction to Reina X: Local AI Desktop Assistant"
 sidebarTitle: "Introduction"
-description: "Learn what Reina X is, how it works, and what you can do with this privacy-first local AI desktop assistant."
+description: "Discover how Reina X works as a privacy-first local AI desktop assistant — no cloud, no sign-up, just a fast local backend and native desktop window."
 ---
 
 Reina X is an AI-powered desktop assistant that runs entirely on your own machine. Unlike cloud-based AI tools, Reina X keeps every conversation, setting, and model interaction local — nothing is sent to an external server unless you explicitly configure it that way. It's designed for users who want the power of a modern AI assistant without trading away privacy or control.
@@ -10,7 +10,7 @@ Reina X is an AI-powered desktop assistant that runs entirely on your own machin
 
 Reina X is composed of two tightly integrated components that start together whenever you launch the application.
 
-**FastAPI Backend** — A lightweight API server that runs on `localhost:8000`. It handles all communication with your AI model, processes requests from the desktop interface, and exposes a local REST API you can also call directly if you want to build on top of Reina X.
+**FastAPI Backend** — A lightweight API server that runs on `127.0.0.1:8000`. It handles all communication with your AI model, processes requests from the desktop interface, and exposes a local REST API you can also call directly if you want to build on top of Reina X.
 
 **Desktop GUI** — A native desktop window that serves as your primary interface. It connects to the local backend automatically at startup, so you always get a responsive, app-like experience without opening a browser.
 

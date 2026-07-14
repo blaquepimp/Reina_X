@@ -1,7 +1,7 @@
 ---
-title: "Navigating the Reina X Desktop Interface"
+title: "Navigating the Reina X Desktop Interface and Layout"
 sidebarTitle: "Desktop App"
-description: "A guide to the Reina X desktop application — its layout, navigation, and how to interact with the AI assistant through the GUI."
+description: "A guide to the Reina X desktop application — its layout, navigation, and how to interact with the AI assistant through the native GUI."
 ---
 
 Reina X opens as a native desktop window as soon as you run `python main.py` from your project directory. The application launches directly on your machine — no browser required — giving you a responsive, focused environment for interacting with your AI assistant. Once the window appears with the title **Reina X AI Assistant** in the title bar, you're ready to start working.
@@ -63,7 +63,7 @@ Reina X supports a small set of keyboard shortcuts to keep your hands on the key
 
 ## Keeping the Backend Running
 
-The Reina X desktop GUI communicates with a local FastAPI backend that must be running at `http://localhost:8000` for the assistant to respond.
+The Reina X desktop GUI communicates with a local FastAPI backend that must be running at `http://127.0.0.1:8000` for the assistant to respond.
 
 <Warning>
   Do not close the terminal window where the backend is running. If the backend process stops, Reina X will display a connection error and will not be able to send or receive messages until the backend is restarted with `python main.py`.
@@ -72,5 +72,11 @@ The Reina X desktop GUI communicates with a local FastAPI backend that must be r
 If you accidentally close the terminal, simply reopen it, navigate to your project directory, and run `python main.py` again. The desktop window will reconnect automatically on the next message you send.
 
 <Note>
-  You can confirm the backend is live by visiting [http://localhost:8000/docs](http://localhost:8000/docs) in your browser — FastAPI's interactive documentation page will load if the server is running correctly.
+  You can confirm the backend is live by sending a health check request from your terminal:
+
+  ```bash
+  curl http://127.0.0.1:8000/health
+  ```
+
+  A `200 OK` response with a JSON status payload confirms the server is up and ready to accept requests.
 </Note>

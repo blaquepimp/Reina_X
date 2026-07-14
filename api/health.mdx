@@ -1,5 +1,5 @@
 ---
-title: "GET /health — Check Reina X Backend Status"
+title: "GET /health Endpoint — Check the Reina X Backend Status"
 sidebarTitle: "GET /health"
 description: "GET /health — returns the current status of the Reina X backend. Use this to verify the server is running before sending requests."
 ---
@@ -24,10 +24,6 @@ A successful request returns HTTP `200` with a JSON body containing the followin
   The health status of the backend. Returns `"ok"` when the server is running and healthy.
 </ResponseField>
 
-<ResponseField name="version" type="string">
-  The currently running version of Reina X. This field is optional and may not be present in all builds.
-</ResponseField>
-
 ## Example Request
 
 <CodeGroup>
@@ -49,15 +45,6 @@ print(resp.json())
 
 ```json
 { "status": "ok" }
-```
-
-If the version field is included, the response looks like this:
-
-```json
-{
-  "status": "ok",
-  "version": "1.2.0"
-}
 ```
 
 ## Troubleshooting

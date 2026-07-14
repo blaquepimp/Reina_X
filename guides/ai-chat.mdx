@@ -1,5 +1,5 @@
 ---
-title: "Chatting with Reina X AI Assistant"
+title: "How to Chat Effectively with the Reina X AI Assistant"
 sidebarTitle: "AI Chat"
 description: "Learn how to have productive conversations with Reina X, including tips for prompting, multi-turn conversations, and getting the best responses."
 ---
@@ -94,7 +94,7 @@ function fetchUser(id) {
 ```
 
 ```bash API Call — Power Users (curl)
-curl -X POST http://localhost:8000/chat \
+curl -X POST http://127.0.0.1:8000/chat \
   -H "Content-Type: application/json" \
   -d '{
     "message": "Summarize the key differences between REST and GraphQL in three bullet points.",
@@ -106,7 +106,7 @@ curl -X POST http://localhost:8000/chat \
 import httpx
 
 response = httpx.post(
-    "http://localhost:8000/chat",
+    "http://127.0.0.1:8000/chat",
     json={
         "message": "Summarize the key differences between REST and GraphQL in three bullet points.",
         "session_id": "my-session-001",

@@ -1,5 +1,5 @@
 ---
-title: "Install Reina X on Your Machine"
+title: "How to Install Reina X on Your Machine Step by Step"
 sidebarTitle: "Installation"
 description: "Step-by-step guide to installing Reina X, its Python dependencies, and preparing your environment to run the AI desktop assistant."
 ---
@@ -64,30 +64,37 @@ Before you begin, make sure your system has the following:
     </Note>
   </Step>
 
-  <Step title="Set Up Your API Key">
-    Reina X needs an API key to communicate with your chosen AI model. Add your key to the project's configuration before launching the app for the first time.
+  <Step title="Configure Your API Key">
+    Reina X needs an API key to communicate with your chosen AI model. Create a `.env` file in the project root and add your key before launching the app for the first time.
 
-    See the [API Keys configuration guide](/configuration/api-keys) for the exact file to edit and the format to use.
+    ```bash
+    # In the reina-x project directory
+    cp .env.example .env
+    ```
+
+    Open `.env` in any text editor and set your API key:
+
+    ```ini
+    # .env
+    AI_API_KEY=your_api_key_here
+    ```
+
+    Replace `your_api_key_here` with the actual key provided by your AI model service. Save the file — Reina X reads this value at startup.
+
+    <Warning>
+      Never commit your `.env` file to version control. It contains a secret key. The project's `.gitignore` excludes `.env` by default, but double-check before pushing any changes.
+    </Warning>
   </Step>
 </Steps>
 
 ## Verify the Installation
 
-Before launching the full app, you can confirm that everything is installed correctly by running a quick check.
+Before launching the full app, confirm that the core packages installed correctly by opening a Python shell with your virtual environment active and importing the key modules.
 
-<Tip>
-  Run either of the following commands from your Reina X directory (with the virtual environment active) to verify the setup:
+```python
+import fastapi
+import uvicorn
+print("Reina X dependencies ready.")
+```
 
-  ```bash
-  python main.py --help
-  ```
-
-  If the install succeeded, you'll see the available command-line options printed to the terminal. Alternatively, open a Python shell and check that the core imports resolve without errors:
-
-  ```python
-  import fastapi
-  import uvicorn
-  ```
-
-  No output means the packages are available and correctly installed.
-</Tip>
+No errors and the printed message mean everything is in place. You're now ready to move on to the [Quickstart guide](/quickstart) and launch Reina X for the first time.
