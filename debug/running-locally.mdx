@@ -1,0 +1,118 @@
+---
+title: "Build and Run Reina X Locally"
+sidebarTitle: "Running Locally"
+description: "How to build, run, and verify Reina X on your local machine including virtual environment setup, dependency installation, and startup verification."
+---
+
+Getting Reina X running on your local machine takes just a few minutes. You'll clone the repository, set up a Python virtual environment, install dependencies, and launch the app with a single command. The launcher starts a FastAPI backend automatically before opening the desktop window, so everything you need is wired together from the start.
+
+<Steps>
+
+  <Step title="Clone the repository">
+    Download the Reina X source code to your machine.
+
+    <CodeGroup>
+
+    ```bash macOS / Linux
+    git clone https://github.com/your-org/reina-x.git
+    cd reina-x
+    ```
+
+    ```bash Windows
+    git clone https://github.com/your-org/reina-x.git
+    cd reina-x
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Create and activate a virtual environment">
+    Isolate Reina X's dependencies from your system Python by creating a dedicated virtual environment.
+
+    <CodeGroup>
+
+    ```bash macOS / Linux
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+
+    ```bash Windows
+    python -m venv .venv
+    .venv\Scripts\activate
+    ```
+
+    </CodeGroup>
+
+    Your terminal prompt will change to show `(.venv)` once the environment is active.
+  </Step>
+
+  <Step title="Install dependencies">
+    Install all required packages from the project's requirements file.
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+    This installs FastAPI, uvicorn, and all other packages Reina X depends on. The process takes a minute or two on a fresh environment.
+  </Step>
+
+  <Step title="Configure your environment file">
+    Reina X reads API keys and settings from a `.env` file in the project root. Copy the provided template and fill in your values.
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    Open `.env` in your editor and add your credentials. See [Environment Configuration](/configuration/environment) for a full list of required and optional variables.
+  </Step>
+
+  <Step title="Run the launcher">
+    Start Reina X from the repository root using the main launcher script.
+
+    ```bash
+    python main.py
+    ```
+
+    <Tip>
+      Always run `python main.py` from the repository root directory — not from inside a subdirectory like `src/` or `app/`. The launcher resolves paths relative to where it is called from.
+    </Tip>
+  </Step>
+
+  <Step title="Verify the backend is running">
+    Once the app has started, confirm the FastAPI backend is healthy by sending a request to its health endpoint.
+
+    <CodeGroup>
+
+    ```bash macOS / Linux
+    curl http://127.0.0.1:8000/health
+    ```
+
+    ```bash Windows (PowerShell)
+    Invoke-WebRequest -Uri http://127.0.0.1:8000/health
+    ```
+
+    </CodeGroup>
+
+    A successful response means the backend is ready to handle requests from the desktop UI.
+  </Step>
+
+</Steps>
+
+## Expected startup output
+
+When Reina X launches successfully, your terminal will display output similar to the following:
+
+```
+============================================================
+Reina X AI Assistant
+Starting backend and desktop...
+============================================================
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+```
+
+<Note>
+  The backend starts first and takes a moment to initialize all routes. The desktop window appears approximately 2 seconds after the uvicorn line is printed — this delay is expected. If the window does not appear after 5 seconds, check your terminal for errors.
+</Note>
+
+Press `CTRL+C` in the terminal to shut down both the backend and the desktop app together.

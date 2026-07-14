@@ -1,0 +1,107 @@
+---
+title: "Configuring Reina X Settings and Preferences"
+sidebarTitle: "Settings"
+description: "Customize Reina X behavior including AI model selection, response style, and application preferences through the settings panel."
+---
+
+Reina X gives you control over how the assistant behaves, how the interface looks, and how your data is managed — all from a single settings panel. To open it, click the **gear icon** in the bottom-left corner of the sidebar, or use the keyboard shortcut `Ctrl` + `,` on Windows/Linux or `Cmd` + `,` on macOS. The settings panel opens as an overlay without interrupting your current conversation.
+
+## Model Configuration
+
+You can change which AI model Reina X uses to generate responses at any time from the **Model** section of the settings panel.
+
+<Steps>
+  <Step title="Open Settings">
+    Click the gear icon in the sidebar or press `Ctrl` + `,` / `Cmd` + `,` to open the settings panel.
+  </Step>
+  <Step title="Navigate to the Model section">
+    Select the **Model** tab or scroll to the **Model Configuration** section within the panel.
+  </Step>
+  <Step title="Choose a model">
+    Use the dropdown menu to select from the available models. The list reflects the models accessible via your configured API key.
+  </Step>
+  <Step title="Save and apply">
+    Click **Save**. The new model takes effect immediately for all subsequent messages in any conversation.
+  </Step>
+</Steps>
+
+<Note>
+  Model availability depends on the API key you have configured. If you don't see the model you expect, verify your key and its associated permissions. See [API Keys](/configuration/api-keys) for instructions on adding or updating your key.
+</Note>
+
+You can also set the default model and other provider options through environment variables, which is useful for shared or automated setups. See [Environment Configuration](/configuration/environment) for the full list of supported variables.
+
+## Appearance Settings
+
+The **Appearance** section of the settings panel lets you adjust the visual presentation of the Reina X interface.
+
+| Setting | Options | Description |
+|---|---|---|
+| Theme | Light / Dark / System | Sets the color theme for the application window. **System** follows your OS-level preference automatically. |
+| Font Size | Small / Medium / Large | Adjusts the text size in the chat area and sidebar. |
+| Message Density | Compact / Comfortable | Controls the spacing between messages in the chat thread. |
+
+<Tip>
+  If you use Reina X for extended sessions, switching to **Dark** theme and **Comfortable** density can reduce eye strain significantly during long working sessions.
+</Tip>
+
+## Clearing Conversation History
+
+You can wipe your conversation history either for the current session or entirely across all saved sessions.
+
+<Warning>
+  Clearing conversation history is **permanent and irreversible**. Reina X does not keep backups of deleted sessions. Make sure you've copied anything you want to keep before proceeding.
+</Warning>
+
+**To clear the current conversation:**
+
+1. Click the **three-dot menu** (⋯) at the top of the chat area.
+2. Select **Clear Conversation**.
+3. Confirm the action in the dialog that appears.
+
+**To clear all saved history:**
+
+1. Open **Settings** and navigate to the **Privacy & Data** section.
+2. Click **Clear All Conversation History**.
+3. Type `CONFIRM` in the confirmation field and click **Delete All**.
+
+After clearing, Reina X returns to a blank slate — the sidebar will show no previous sessions and the assistant will have no memory of past exchanges.
+
+## Resetting to Defaults
+
+If your settings have drifted into a state that's causing unexpected behavior, you can reset everything back to the factory defaults in one step.
+
+<Steps>
+  <Step title="Open Settings">
+    Click the gear icon or press `Ctrl` + `,` / `Cmd` + `,`.
+  </Step>
+  <Step title="Scroll to the bottom of the panel">
+    The **Reset** option is located at the very bottom of the settings panel under the **Advanced** section.
+  </Step>
+  <Step title="Click Reset to Defaults">
+    Click the **Reset to Defaults** button. A confirmation dialog will appear listing the settings that will be overwritten.
+  </Step>
+  <Step title="Confirm the reset">
+    Click **Confirm Reset**. Reina X immediately applies the default values to all settings.
+  </Step>
+</Steps>
+
+<Note>
+  Resetting to defaults does **not** clear your conversation history or remove your API key. It only resets interface preferences (theme, font size, density) and model configuration options back to their original values.
+</Note>
+
+## Settings That Require a Restart
+
+Most settings in Reina X take effect immediately without any interruption. However, a small number of lower-level configuration changes require you to restart the application before they apply.
+
+The following settings require a restart:
+
+- **Backend port** — if you change the port that the FastAPI backend listens on (default: `8000`)
+- **Startup behavior** — changes to whether Reina X launches at login or opens maximized
+- **Logging level** — adjustments to the verbosity of internal application logs
+
+When a setting that requires a restart is changed, a yellow banner appears at the top of the settings panel reading **"Restart required for changes to take effect."** You can continue working normally and restart at a convenient time — the setting will activate as soon as you relaunch the app.
+
+<Tip>
+  For environment-level settings like API keys, base URLs, and model defaults, you can skip the settings panel entirely and configure Reina X through a `.env` file in your project directory. See [Environment Configuration](/configuration/environment) for a complete reference of all supported variables.
+</Tip>

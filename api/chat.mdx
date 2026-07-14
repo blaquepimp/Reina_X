@@ -1,0 +1,110 @@
+---
+title: "POST /chat — Send a Message to Reina X"
+sidebarTitle: "POST /chat"
+description: "POST /chat — sends a user message to the Reina X AI assistant. Accepts a message string, returns the AI-generated response text."
+---
+
+The `/chat` endpoint is the core of the Reina X API. It's how the desktop app — and any direct API client — sends messages to the AI assistant and receives generated replies. You can send a one-off question or maintain a multi-turn conversation by passing a `session_id` across requests.
+
+## Endpoint
+
+```
+POST http://127.0.0.1:8000/chat
+```
+
+## Request Body
+
+Send a JSON body with the following fields:
+
+<ParamField body="message" type="string" required>
+  The user's message to send to the AI assistant. This is the text Reina X will read and respond to.
+</ParamField>
+
+<ParamField body="session_id" type="string">
+  An optional session identifier for multi-turn conversations. When you provide the same `session_id` across multiple requests, Reina X maintains conversational context between turns. If omitted, the request is treated as a standalone interaction and a new session ID is returned.
+</ParamField>
+
+## Response Body
+
+A successful request returns HTTP `200` with a JSON body containing the following fields:
+
+<ResponseField name="response" type="string">
+  The AI-generated reply to your message.
+</ResponseField>
+
+<ResponseField name="session_id" type="string">
+  The session ID associated with this conversation. Pass this value back in subsequent requests to continue the same conversation thread.
+</ResponseField>
+
+## Example Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST http://127.0.0.1:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "What is the capital of France?"}'
+```
+
+```python Python
+import requests
+
+resp = requests.post(
+    "http://127.0.0.1:8000/chat",
+    json={"message": "What is the capital of France?"}
+)
+print(resp.json()["response"])
+```
+
+</CodeGroup>
+
+## Example Response
+
+```json
+{
+  "response": "The capital of France is Paris.",
+  "session_id": "abc123"
+}
+```
+
+## Multi-Turn Conversation Example
+
+To continue a conversation, pass the `session_id` from a previous response back into your next request:
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST http://127.0.0.1:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "What about Germany?", "session_id": "abc123"}'
+```
+
+```python Python
+import requests
+
+resp = requests.post(
+    "http://127.0.0.1:8000/chat",
+    json={
+        "message": "What about Germany?",
+        "session_id": "abc123"
+    }
+)
+print(resp.json()["response"])
+```
+
+</CodeGroup>
+
+<Tip>
+  Store the `session_id` from your first response and reuse it in subsequent `/chat` calls to give the assistant memory of the conversation so far.
+</Tip>
+
+## Error Responses
+
+| Status Code | Meaning                                                                                   |
+| ----------- | ----------------------------------------------------------------------------------------- |
+| `422`       | Validation error — the request body is malformed or the `message` field is missing.       |
+| `500`       | Backend error — an unexpected error occurred while processing your request.               |
+
+<Note>
+  A `422` response includes a JSON body with a `detail` array that describes exactly which field failed validation and why. This is standard FastAPI behavior.
+</Note>

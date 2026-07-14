@@ -1,0 +1,93 @@
+---
+title: "Install Reina X on Your Machine"
+sidebarTitle: "Installation"
+description: "Step-by-step guide to installing Reina X, its Python dependencies, and preparing your environment to run the AI desktop assistant."
+---
+
+Installing Reina X takes just a few minutes. You'll clone or download the project, set up a clean Python environment, install the required packages, and add your API key. Once those steps are complete, you're ready to launch the app.
+
+## Prerequisites
+
+Before you begin, make sure your system has the following:
+
+- **Python 3.9 or higher** — Reina X uses modern Python features that aren't available in earlier versions. Run `python --version` or `python3 --version` to check.
+- **pip** — Python's package installer, included with most Python distributions. Run `pip --version` to confirm it's available.
+- **A terminal** — Any standard terminal application works: Terminal on macOS, your preferred shell on Linux, or Command Prompt / PowerShell on Windows.
+
+## Installation Steps
+
+<Steps>
+  <Step title="Clone or Download Reina X">
+    Get a copy of the Reina X source code onto your machine. If you have Git installed, clone the repository. Otherwise, download the ZIP archive from the project page and extract it to a folder of your choice.
+
+    ```bash
+    git clone https://github.com/your-org/reina-x.git
+    cd reina-x
+    ```
+  </Step>
+
+  <Step title="Create a Virtual Environment">
+    Creating a virtual environment keeps Reina X's dependencies isolated from your system Python and other projects. This prevents version conflicts and makes it easy to remove the app later.
+
+    <CodeGroup>
+      ```bash macOS / Linux
+      python3 -m venv .venv
+      source .venv/bin/activate
+      ```
+
+      ```powershell Windows
+      python -m venv .venv
+      .venv\Scripts\Activate.ps1
+      ```
+    </CodeGroup>
+
+    After activation, your terminal prompt will show the environment name (e.g., `(.venv)`), confirming that subsequent `pip` commands will install into the isolated environment.
+  </Step>
+
+  <Step title="Install Dependencies">
+    With your virtual environment active, install all required packages from the project's dependency file.
+
+    <CodeGroup>
+      ```bash macOS / Linux
+      pip install -r requirements.txt
+      ```
+
+      ```powershell Windows
+      pip install -r requirements.txt
+      ```
+    </CodeGroup>
+
+    This installs the FastAPI framework, `uvicorn` (the ASGI server that powers the backend), the desktop GUI framework, and all other packages Reina X depends on. Installation time depends on your internet connection — typically under two minutes.
+
+    <Note>
+      Reina X requires both **`uvicorn`** for the backend server and a desktop framework dependency for the native GUI. Both are included in `requirements.txt` and will be installed automatically. You do not need to install them separately.
+    </Note>
+  </Step>
+
+  <Step title="Set Up Your API Key">
+    Reina X needs an API key to communicate with your chosen AI model. Add your key to the project's configuration before launching the app for the first time.
+
+    See the [API Keys configuration guide](/configuration/api-keys) for the exact file to edit and the format to use.
+  </Step>
+</Steps>
+
+## Verify the Installation
+
+Before launching the full app, you can confirm that everything is installed correctly by running a quick check.
+
+<Tip>
+  Run either of the following commands from your Reina X directory (with the virtual environment active) to verify the setup:
+
+  ```bash
+  python main.py --help
+  ```
+
+  If the install succeeded, you'll see the available command-line options printed to the terminal. Alternatively, open a Python shell and check that the core imports resolve without errors:
+
+  ```python
+  import fastapi
+  import uvicorn
+  ```
+
+  No output means the packages are available and correctly installed.
+</Tip>

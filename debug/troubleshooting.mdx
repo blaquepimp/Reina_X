@@ -1,0 +1,188 @@
+---
+title: "Troubleshooting Reina X: Common Issues and Fixes"
+sidebarTitle: "Troubleshooting"
+description: "Fix common Reina X problems including desktop window not opening, backend failing to start, API key errors, and dependency issues."
+---
+
+Most problems with Reina X fall into a small set of categories: the backend didn't start, the desktop window didn't open, a dependency is missing, or a configuration value is wrong. This page covers the issues users run into most often and gives you the exact steps to resolve each one.
+
+<Tip>
+  Always check the terminal where you ran `python main.py` first. Reina X logs errors there as they happen — the message usually tells you exactly what went wrong before you need to dig any further.
+</Tip>
+
+<AccordionGroup>
+
+  <Accordion title="Desktop window does not open">
+    The desktop UI launches roughly 2 seconds after the backend starts. If the window never appears, the backend most likely did not start cleanly.
+
+    **Steps to fix:**
+
+    1. Wait 3–5 seconds after running `python main.py`. The window is intentionally delayed while the backend initializes.
+    2. Look at your terminal output. If you see an `ERROR` line or a Python traceback, that is what stopped the launch — address that error first.
+    3. Confirm the backend is up by running:
+
+    ```bash
+    curl http://127.0.0.1:8000/health
+    ```
+
+    If this returns a connection error, the backend did not start. Check for port conflicts, missing dependencies, or configuration errors in the sections below.
+
+    4. Try restarting with `python main.py` after resolving any errors.
+  </Accordion>
+
+  <Accordion title="Port 8000 is already in use">
+    If something else on your machine is already listening on port `8000`, uvicorn cannot bind to it and the backend will fail to start. Your terminal will show an error like:
+
+    ```
+    ERROR: [Errno 48] Address already in use
+    ```
+
+    **Steps to fix:**
+
+    Find and stop the process occupying the port:
+
+    <CodeGroup>
+
+    ```bash macOS / Linux
+    # Find the process using port 8000
+    lsof -i :8000
+
+    # Kill it by PID (replace 12345 with the actual PID)
+    kill -9 12345
+    ```
+
+    ```bash Windows (PowerShell)
+    # Find the process using port 8000
+    netstat -ano | findstr :8000
+
+    # Kill it by PID (replace 12345 with the actual PID)
+    taskkill /PID 12345 /F
+    ```
+
+    </CodeGroup>
+
+    Alternatively, change the port Reina X listens on by updating the `PORT` value in your `.env` file:
+
+    ```bash
+    PORT=8080
+    ```
+
+    Then restart with `python main.py`.
+  </Accordion>
+
+  <Accordion title="ModuleNotFoundError when starting">
+    A `ModuleNotFoundError` means Python cannot find a package that Reina X depends on. This almost always means you either skipped the dependency installation step or ran the command outside your virtual environment.
+
+    **Steps to fix:**
+
+    1. Activate your virtual environment:
+
+    <CodeGroup>
+
+    ```bash macOS / Linux
+    source .venv/bin/activate
+    ```
+
+    ```bash Windows
+    .venv\Scripts\activate
+    ```
+
+    </CodeGroup>
+
+    2. Install all dependencies:
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+    3. Run `python main.py` again.
+
+    If the error persists after reinstalling, check that you are using the Python interpreter from inside the virtual environment:
+
+    ```bash
+    which python   # macOS / Linux — should point to .venv/bin/python
+    where python   # Windows — should point to .venv\Scripts\python.exe
+    ```
+  </Accordion>
+
+  <Accordion title="API key not set or invalid">
+    Reina X reads API keys from your `.env` file at startup. If a required key is missing or malformed, the backend will start but requests to the AI model will fail — you may see an `ERROR` in the terminal or an empty response in the desktop UI.
+
+    **Steps to fix:**
+
+    1. Open your `.env` file in the project root and verify that all required keys are present and correctly formatted.
+    2. Make sure there are no extra spaces around the `=` sign and that values are not wrapped in conflicting quote styles.
+    3. See [API Keys Configuration](/configuration/api-keys) for the full list of required variables and accepted formats.
+    4. Restart with `python main.py` after saving changes — the app reads `.env` only at startup.
+  </Accordion>
+
+  <Accordion title="Backend crashes immediately on startup">
+    If uvicorn starts and then immediately exits, a startup hook, import, or configuration validation failed before the server could accept connections.
+
+    **Steps to fix:**
+
+    1. Read the full error output in your terminal — the traceback will identify the exact file and line that caused the crash.
+    2. Check your Python version. Reina X requires **Python 3.9 or later**:
+
+    ```bash
+    python --version
+    ```
+
+    If your version is older, install a supported release and recreate your virtual environment.
+
+    3. Confirm your `.env` file exists and contains all required values. A missing required variable often causes an immediate crash.
+    4. Re-run `pip install -r requirements.txt` to rule out a corrupted or incomplete installation.
+  </Accordion>
+
+  <Accordion title="Chat returns no response">
+    If you send a message in the desktop UI and nothing comes back — no text, no error, just silence — the backend has likely stopped running or lost its connection.
+
+    **Steps to fix:**
+
+    1. Check your terminal. If the backend has exited, you'll see no new log lines after the last request.
+    2. Verify the backend is alive:
+
+    ```bash
+    curl http://127.0.0.1:8000/health
+    ```
+
+    A connection refused error confirms the backend is down.
+
+    3. Restart the full app:
+
+    ```bash
+    python main.py
+    ```
+
+    4. If the backend is running but responses still don't appear, check the terminal for `ERROR` lines around the time you sent the message. An API key issue or a model timeout will show there.
+  </Accordion>
+
+  <Accordion title="Virtual environment not activated">
+    Running `python main.py` without an active virtual environment means Python uses your system interpreter, which likely does not have Reina X's dependencies installed. You'll typically see a `ModuleNotFoundError` immediately.
+
+    **Steps to fix:**
+
+    Activate the virtual environment before running any Reina X commands:
+
+    <CodeGroup>
+
+    ```bash macOS / Linux
+    source .venv/bin/activate
+    python main.py
+    ```
+
+    ```bash Windows
+    .venv\Scripts\activate
+    python main.py
+    ```
+
+    </CodeGroup>
+
+    Your prompt should show `(.venv)` as a prefix when the environment is active. If the `.venv` directory does not exist, create it first — see [Running Locally](/debug/running-locally) for the full setup steps.
+  </Accordion>
+
+</AccordionGroup>
+
+<Note>
+  If your issue involves errors or unexpected behavior in the terminal output, see [Backend Logs](/debug/backend-logs) for a detailed guide to reading and interpreting uvicorn log messages.
+</Note>

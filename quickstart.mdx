@@ -1,47 +1,70 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Reina X in 5 Minutes"
+sidebarTitle: "Quickstart"
+description: "Launch Reina X for the first time, confirm the backend is running, and send your first AI message in under 5 minutes."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+This guide walks you through launching Reina X for the very first time and having your first conversation with the AI assistant. By the end, you'll have the desktop window open, the backend running, and a reply from Reina X on your screen — all in under five minutes.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+If you haven't installed Reina X yet, complete the [Installation guide](/installation) first and then come back here.
 
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Launch and Chat
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Open a Terminal in the Reina X Directory">
+    Navigate to the folder where you installed Reina X. Make sure your Python virtual environment is active — your prompt should show `(.venv)` or the name you gave the environment.
 
     ```bash
-    npm install your-package
+    cd reina-x
+    source .venv/bin/activate   # macOS / Linux
+    # .venv\Scripts\Activate.ps1  (Windows)
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+
+  <Step title="Run the Launcher">
+    Start Reina X with a single command. The launcher boots the FastAPI backend and then opens the desktop window automatically.
 
     ```bash
-    your-cli init
+    python main.py
     ```
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
+  <Step title="Wait for the Desktop Window to Open">
+    After you run the command, the backend starts first. Watch the terminal output — once Uvicorn reports that it's running, the desktop GUI will open automatically in about two seconds. You'll see output similar to the following:
+
     ```
+    ============================================================
+    Reina X AI Assistant
+    Starting backend and desktop...
+    ============================================================
+    INFO:     Uvicorn running on http://127.0.0.1:8000
+    ```
+
+    <Note>
+      The backend at `http://127.0.0.1:8000` must stay running for the desktop interface to work. Do not close the terminal while using Reina X — doing so will shut down the backend and disconnect the GUI.
+    </Note>
+  </Step>
+
+  <Step title="Type a Message in the Chat Input">
+    Once the desktop window is open, click the chat input field at the bottom of the window. Type any message you'd like to send — a question, a prompt, or just a greeting — and press **Enter**.
+  </Step>
+
+  <Step title="See Reina X's Response">
+    Reina X processes your message through the local backend and displays the AI's reply directly in the chat window. You're now having your first conversation with Reina X.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## What's Running
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+When Reina X is active, two things are running together:
+
+| Component | Location |
+|---|---|
+| FastAPI backend | `http://127.0.0.1:8000` |
+| Desktop GUI | Native application window |
+
+The desktop window talks exclusively to the local backend — no traffic leaves your machine during a standard session.
+
+<Tip>
+  If the desktop window doesn't appear after the backend starts, or if you see an error in the terminal, visit the [Troubleshooting guide](/debug/troubleshooting) for common fixes. The most frequent causes are a missing API key or a port conflict on 8000.
 </Tip>

@@ -1,0 +1,77 @@
+{
+  "projectType": "saas",
+  "projectName": "Reina X",
+  "projectDescription": "Reina X is an AI-powered desktop assistant that combines a FastAPI backend with a native desktop interface, giving users a fast and integrated AI experience on their machine.",
+  "theme": "almond",
+  "primaryColor": "#ef7025",
+  "lightColor": "#eec9bc",
+  "darkColor": "#4fa1ab",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Using Reina X",
+            "pages": [
+              "guides/desktop-app",
+              "guides/ai-chat",
+              "guides/settings"
+            ]
+          },
+          {
+            "group": "Debug & Build",
+            "pages": [
+              "debug/running-locally",
+              "debug/backend-logs",
+              "debug/troubleshooting"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/environment",
+              "configuration/api-keys"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Backend API",
+            "pages": [
+              "api/overview",
+              "api/chat",
+              "api/health"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Local AI assistant with desktop GUI",
+    "FastAPI backend running on localhost:8000",
+    "Seamless backend + desktop launcher via main.py",
+    "Configurable AI model and API key support",
+    "Real-time AI chat interface",
+    "Threaded backend startup with desktop launch"
+  ],
+  "publicApiSurface": [
+    "GET /health — backend health check",
+    "POST /chat — send a message to the AI assistant",
+    "uvicorn server on 127.0.0.1:8000",
+    "python main.py — unified launcher",
+    "launch_desktop() — desktop GUI entry point"
+  ]
+}

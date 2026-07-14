@@ -1,0 +1,62 @@
+---
+title: "Reading and Interpreting Reina X Backend Logs"
+sidebarTitle: "Backend Logs"
+description: "Understand the uvicorn log output from Reina X's FastAPI backend, including startup messages, request logs, and error indicators."
+---
+
+Every time you run `python main.py`, uvicorn prints a live stream of log messages directly to the terminal you launched it from. These logs are your primary window into what the backend is doing — from initial startup through every request the desktop UI sends. Learning to read them quickly will save you significant debugging time.
+
+## Log levels
+
+Reina X's backend uses three log levels you'll encounter regularly:
+
+| Level     | Meaning                                                             |
+|-----------|---------------------------------------------------------------------|
+| `INFO`    | Normal operation — startup events, incoming requests, responses     |
+| `WARNING` | Something unexpected happened but the backend kept running          |
+| `ERROR`   | An operation failed; check the message and stack trace that follows |
+
+## Common log lines explained
+
+The table below covers the log lines you're most likely to see during normal use and when something goes wrong.
+
+| Log line                                                                     | What it means                                                                 |
+|------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| `INFO: Uvicorn running on http://127.0.0.1:8000`                            | The backend is bound to its port and ready to accept connections              |
+| `INFO: Application startup complete.`                                        | All FastAPI routes and startup hooks have finished loading                    |
+| `INFO: 127.0.0.1:XXXX - "POST /chat HTTP/1.1" 200 OK`                      | A chat request completed successfully                                         |
+| `INFO: 127.0.0.1:XXXX - "GET /health HTTP/1.1" 200 OK`                     | A health check returned successfully                                          |
+| `WARNING: ...`                                                               | A non-critical issue occurred; review the message for context                 |
+| `ERROR: ...`                                                                 | A request or internal process failed; the line below usually contains details |
+
+## Increasing log verbosity
+
+By default, Reina X logs at the `info` level. If you need more detail — for example, to trace exactly where a request fails — you can increase verbosity by setting `log_level` in your `.env` file:
+
+```bash
+LOG_LEVEL=debug
+```
+
+Restart the app with `python main.py` for the change to take effect. At `debug` level, uvicorn prints additional internal routing and middleware details.
+
+<Note>
+  Debug logging is verbose. Use it while actively diagnosing an issue, then switch back to `info` for normal use to keep your terminal readable.
+</Note>
+
+## Checking whether the backend is still running
+
+If you're unsure whether the backend is up — for example, after leaving the app idle for a while — send a request to the health endpoint directly from your terminal:
+
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+A `200 OK` response confirms the backend is alive. A connection refused error means the backend has stopped and you need to restart with `python main.py`.
+
+<Warning>
+  The backend runs in the same terminal process as the launcher. If you close that terminal window, the backend stops immediately — and the desktop UI will lose its connection. Keep the terminal open for as long as you want Reina X to remain functional.
+</Warning>
+
+<Tip>
+  If you want to keep the terminal free for other work, launch Reina X in a detached screen or tmux session. The logs stay accessible, and the process survives terminal window closures.
+</Tip>

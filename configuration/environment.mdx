@@ -1,0 +1,84 @@
+---
+title: "Environment Configuration for Reina X"
+sidebarTitle: "Environment"
+description: "Configure Reina X using environment variables and a .env file. Set your AI model, backend host, port, and logging preferences."
+---
+
+Reina X reads all runtime configuration from a `.env` file located in the project root. This file lets you control which AI model is used, where the backend server listens, and how much logging output you see — without touching any application code.
+
+## Create Your `.env` File
+
+If a `.env.example` file is present in the project root, copy it as your starting point:
+
+```bash
+cp .env.example .env
+```
+
+If no example file exists, create a new `.env` file manually in the project root and add the variables you need. At minimum, you must supply your `AI_API_KEY` before Reina X can process any requests.
+
+## Supported Environment Variables
+
+<ParamField body="AI_API_KEY" type="string" required>
+  Your AI provider API key. Reina X uses this to authenticate requests to the
+  configured AI model. See [API Keys](/configuration/api-keys) for setup
+  instructions.
+</ParamField>
+
+<ParamField body="AI_MODEL" type="string">
+  The AI model Reina X sends requests to. Accepts any model identifier
+  supported by your provider, for example `gpt-4o` or `gpt-3.5-turbo`.
+  Defaults to your provider's default model when left unset.
+</ParamField>
+
+<ParamField body="BACKEND_HOST" type="string" default="127.0.0.1">
+  The hostname or IP address the FastAPI backend binds to. Keep this set to
+  `127.0.0.1` to restrict access to your local machine only.
+</ParamField>
+
+<ParamField body="BACKEND_PORT" type="number" default="8000">
+  The port the FastAPI backend listens on. Change this if port `8000` is
+  already in use on your system.
+</ParamField>
+
+<ParamField body="LOG_LEVEL" type="string" default="info">
+  Controls logging verbosity. Accepted values are `debug`, `info`, `warning`,
+  and `error`. Use `debug` during development for detailed request traces, and
+  `warning` or `error` in production to reduce noise.
+</ParamField>
+
+## Example `.env` File
+
+The following snippet shows a complete configuration with all supported variables set:
+
+```ini .env
+# AI provider credentials and model selection
+AI_API_KEY=sk-your-api-key-here
+AI_MODEL=gpt-4o
+
+# Backend server settings
+BACKEND_HOST=127.0.0.1
+BACKEND_PORT=8000
+
+# Logging
+LOG_LEVEL=info
+```
+
+Replace `sk-your-api-key-here` with your real API key before starting the app.
+
+<Warning>
+  Never commit your `.env` file to version control. It contains your API key
+  and other sensitive values. Add it to your `.gitignore` immediately:
+
+  ```bash
+  echo ".env" >> .gitignore
+  ```
+</Warning>
+
+<Note>
+  Reina X loads environment variables once at startup. After editing your
+  `.env` file, restart the application for the changes to take effect:
+
+  ```bash
+  python main.py
+  ```
+</Note>

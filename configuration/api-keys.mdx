@@ -1,0 +1,102 @@
+---
+title: "Set Up Your AI API Key in Reina X"
+sidebarTitle: "API Keys"
+description: "Add your OpenAI or compatible AI API key to Reina X so the assistant can process your messages and return AI-generated responses."
+---
+
+Reina X needs an AI provider API key to power its responses. Without a valid key, the assistant cannot communicate with the underlying AI model and will return an error for every message you send. Follow the steps below to obtain a key and wire it into your local setup.
+
+## Add Your API Key
+
+<Steps>
+  <Step title="Obtain an API key from your AI provider">
+    Log in to your AI provider's developer platform — for example, the
+    [OpenAI Platform](https://platform.openai.com/api-keys) — and create a new
+    secret key. Copy the key value immediately; most providers only show it
+    once.
+  </Step>
+
+  <Step title="Open your .env file">
+    Open the `.env` file in the Reina X project root with any text editor. If
+    the file does not exist yet, create it:
+
+    ```bash
+    touch .env
+    ```
+  </Step>
+
+  <Step title="Set your API key">
+    Add the following line to your `.env` file, replacing the placeholder with
+    your actual key:
+
+    ```ini .env
+    AI_API_KEY=sk-your-key-here
+    ```
+  </Step>
+
+  <Step title="Save and restart Reina X">
+    Save the `.env` file, then restart the application so it picks up the new
+    value:
+
+    ```bash
+    python main.py
+    ```
+
+    Once the backend is running, Reina X will authenticate all AI requests
+    using the key you provided.
+  </Step>
+</Steps>
+
+## Minimal `.env` Configuration
+
+If you only need Reina X running with default settings, a single-line `.env`
+is enough to get started:
+
+```ini .env
+AI_API_KEY=sk-your-key-here
+```
+
+You can add further variables like `AI_MODEL` or `BACKEND_PORT` at any time.
+See [Environment Configuration](/configuration/environment) for the full list.
+
+<Note>
+  Your API key is sent exclusively to your configured AI provider when Reina X
+  processes a message. It is never transmitted to any other third-party service
+  or Reina X telemetry endpoint.
+</Note>
+
+<Warning>
+  Keep your API key private. Do not share it with others, paste it into public
+  forums, or commit it to a Git repository. If a key is ever exposed, revoke
+  it immediately from your provider's dashboard and generate a new one.
+</Warning>
+
+<Tip>
+  Use separate API keys for your development and production environments. This
+  lets you monitor usage independently, apply different rate limits, and revoke
+  a compromised development key without affecting your live setup.
+</Tip>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Which AI providers are supported?">
+    Reina X works with **OpenAI** and any **OpenAI-compatible API** — that is,
+    any provider whose endpoint follows the OpenAI REST API contract (e.g.,
+    Azure OpenAI Service, local inference servers running an OpenAI-compatible
+    layer). Set `AI_MODEL` in your `.env` to the exact model identifier your
+    provider expects, and point the backend at the appropriate base URL if your
+    provider requires a custom endpoint.
+  </Accordion>
+
+  <Accordion title="What if my API key is invalid?">
+    If Reina X cannot authenticate with your provider, you will see an error
+    message in the chat window immediately after sending a message. To fix it:
+
+    1. Open your `.env` file and double-check that `AI_API_KEY` is set
+       correctly with no extra spaces or missing characters.
+    2. Confirm the key is still active on your provider's dashboard — it may
+       have been revoked or expired.
+    3. Save any changes and restart Reina X with `python main.py`.
+  </Accordion>
+</AccordionGroup>

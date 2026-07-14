@@ -1,0 +1,60 @@
+---
+title: "Reina X Local API Overview and Authentication"
+sidebarTitle: "Overview"
+description: "The Reina X backend exposes a local REST API on port 8000. Learn base URL, request format, and how to make direct API calls."
+---
+
+Reina X's FastAPI backend is accessible at `http://127.0.0.1:8000` while the application is running. You can use this API directly from any HTTP client — whether you're building an integration, automating workflows, or simply exploring how the assistant works under the hood.
+
+## Base URL
+
+All API requests are made to the following base URL:
+
+```
+http://127.0.0.1:8000
+```
+
+## Request Format
+
+All requests and responses use JSON. When sending a request body, include the `Content-Type: application/json` header.
+
+## Authentication
+
+No authentication is required to call the Reina X API. The server binds exclusively to `127.0.0.1` (localhost), which means only processes running on your local machine can reach it. No API keys, tokens, or credentials are needed.
+
+<Note>
+  Because the server only listens on `127.0.0.1`, it is not reachable from other devices on your network. This is by design — Reina X is a local desktop assistant.
+</Note>
+
+## Available Endpoints
+
+| Method | Endpoint  | Description                          |
+| ------ | --------- | ------------------------------------ |
+| GET    | /health   | Check if the backend is running      |
+| POST   | /chat     | Send a message to the AI assistant   |
+
+## Interactive API Explorer
+
+FastAPI automatically generates a Swagger UI for the Reina X backend. You can use it to browse every endpoint, inspect request and response schemas, and send test requests directly from your browser — no extra tooling required.
+
+Open the interactive docs at:
+
+```
+http://127.0.0.1:8000/docs
+```
+
+<Tip>
+  The Swagger UI at `/docs` is the fastest way to explore and test the API interactively. Every endpoint, parameter, and response schema is documented there automatically.
+</Tip>
+
+## Prerequisites
+
+The API is only accessible while the Reina X backend process is running. If you haven't started it yet, launch it from the project directory:
+
+```bash
+python main.py
+```
+
+<Warning>
+  If any API call fails to connect, make sure `python main.py` is running. You can verify the backend is up at any time by calling `GET /health`.
+</Warning>

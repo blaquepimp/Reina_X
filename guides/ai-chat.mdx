@@ -1,0 +1,122 @@
+---
+title: "Chatting with Reina X AI Assistant"
+sidebarTitle: "AI Chat"
+description: "Learn how to have productive conversations with Reina X, including tips for prompting, multi-turn conversations, and getting the best responses."
+---
+
+The Reina X chat interface is designed to feel like a natural, ongoing conversation. You type a message, Reina X responds, and the thread builds from there — each exchange visible in the main chat area so you always have full context for where the conversation has been. Whether you're asking a quick question, drafting content, or working through a complex problem step by step, the chat interface handles it all in one place.
+
+## Sending Your First Message
+
+Getting started takes only a few seconds.
+
+<Steps>
+  <Step title="Click the input bar">
+    At the bottom of the Reina X window, click into the text input bar. The cursor will appear and the bar is ready for your message.
+  </Step>
+  <Step title="Type your message">
+    Write your prompt or question in plain language. You don't need to use any special syntax — Reina X understands natural, conversational text.
+  </Step>
+  <Step title="Press Enter to send">
+    Press **Enter** to submit your message. Reina X will begin generating a response immediately. If you need to write a longer, multi-paragraph message first, use **Shift + Enter** to add line breaks without sending.
+  </Step>
+</Steps>
+
+## Multi-Turn Conversations
+
+Reina X maintains full context across every message within a session, so you can build on previous exchanges without restating everything from scratch.
+
+- **Reference earlier messages naturally** — for example, you can say "expand on the second point" or "rewrite that in a more formal tone" and Reina X will know exactly what you mean.
+- **Correct and refine** — if a response misses the mark, follow up directly: "that's not quite right, I meant X" works as expected.
+- **Chain related tasks** — ask Reina X to draft something, then ask it to shorten it, then ask it to add a bullet-point summary. Each step builds on the last.
+
+<Note>
+  Context is held **in memory for the duration of the session**. If you close the app or start a new conversation, the context resets. For tasks that span multiple sessions, consider pasting in relevant background at the start of each new conversation.
+</Note>
+
+## Prompting Tips
+
+The quality of Reina X's responses scales directly with the clarity of your prompts. These habits will help you get better results faster.
+
+<CardGroup cols={2}>
+  <Card title="Be Specific" icon="bullseye">
+    Instead of "help me with my code", try "here's a Python function that should return a sorted list but throws a TypeError — can you find the bug?" The more precise your request, the more targeted the response.
+  </Card>
+  <Card title="Use Follow-Up Questions" icon="rotate-right">
+    Don't expect the first response to be the final one. Ask follow-ups like "can you give me an example?", "what are the trade-offs?", or "simplify this explanation" to refine the answer iteratively.
+  </Card>
+  <Card title="Paste In Your Content" icon="clipboard">
+    Reina X can analyze text, code, data, or documents that you paste directly into the input bar. Include the raw content and tell Reina X what you want it to do with it.
+  </Card>
+  <Card title="Set the Format" icon="list">
+    Tell Reina X how you want the output structured: "respond in bullet points", "give me a numbered step-by-step guide", or "format this as a table" all produce noticeably different (and more useful) outputs.
+  </Card>
+</CardGroup>
+
+## Session Context
+
+Everything Reina X knows during your conversation lives in the session context — an in-memory record of the messages exchanged since the conversation started. This context is what enables coherent multi-turn dialogue.
+
+Keep these behaviors in mind as you work:
+
+- **Context grows with the conversation.** Very long sessions with many back-and-forth exchanges may eventually approach the model's context limit. If responses start to seem less aware of early details, start a new conversation and briefly recap the key background.
+- **Context does not persist between sessions.** Closing the app or starting a new conversation wipes the slate clean.
+- **Clearing the chat starts fresh.** Using the **Clear Chat** option in the sidebar or settings panel immediately resets the context — Reina X will have no memory of the previous exchange.
+
+<Tip>
+  For complex, ongoing projects, keep a short "context brief" in a text file — a few bullet points summarizing the goal, constraints, and decisions made so far. Paste it at the top of each new session to get Reina X back up to speed instantly.
+</Tip>
+
+## Example Prompt Patterns
+
+Below are some common prompt patterns to get you started, shown both as in-app messages and as direct API calls for power users who prefer working from the terminal or integrating Reina X into scripts.
+
+<CodeGroup>
+
+```text Chat Input — Explanation Request
+Explain how Python's asyncio event loop works. Assume I understand basic Python
+but have never used async/await before. Use a simple analogy and then a short
+code example.
+```
+
+```text Chat Input — Code Review
+Here's a JavaScript function I wrote. Can you review it for bugs, performance
+issues, and style improvements? Please separate your feedback into those three
+categories.
+
+function fetchUser(id) {
+  fetch('/api/users/' + id).then(res => {
+    return res.json()
+  }).then(data => {
+    console.log(data)
+  })
+}
+```
+
+```bash API Call — Power Users (curl)
+curl -X POST http://localhost:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Summarize the key differences between REST and GraphQL in three bullet points.",
+    "session_id": "my-session-001"
+  }'
+```
+
+```python API Call — Power Users (Python)
+import httpx
+
+response = httpx.post(
+    "http://localhost:8000/chat",
+    json={
+        "message": "Summarize the key differences between REST and GraphQL in three bullet points.",
+        "session_id": "my-session-001",
+    },
+)
+print(response.json()["reply"])
+```
+
+</CodeGroup>
+
+<Note>
+  The `session_id` field in API calls lets you maintain a consistent conversation context across multiple requests from external scripts. Use the same ID across calls to preserve the conversation thread, or change it to start a new context.
+</Note>

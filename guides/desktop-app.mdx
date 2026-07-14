@@ -1,0 +1,76 @@
+---
+title: "Navigating the Reina X Desktop Interface"
+sidebarTitle: "Desktop App"
+description: "A guide to the Reina X desktop application — its layout, navigation, and how to interact with the AI assistant through the GUI."
+---
+
+Reina X opens as a native desktop window as soon as you run `python main.py` from your project directory. The application launches directly on your machine — no browser required — giving you a responsive, focused environment for interacting with your AI assistant. Once the window appears with the title **Reina X AI Assistant** in the title bar, you're ready to start working.
+
+## Main UI Areas
+
+The Reina X interface is divided into three primary regions that you'll use throughout every session.
+
+<CardGroup cols={3}>
+  <Card title="Sidebar / Navigation" icon="sidebar">
+    The left-hand panel lists your conversation history and provides quick access to settings and preferences. Use it to switch between past sessions or start a fresh conversation.
+  </Card>
+  <Card title="Main Chat Area" icon="messages">
+    The central panel displays the full conversation thread between you and the AI. Messages are presented in chronological order with clear visual separation between your inputs and Reina X's responses.
+  </Card>
+  <Card title="Input Bar" icon="pen-to-square">
+    The bottom bar is where you type your messages. It expands automatically as you type longer prompts and supports multi-line input.
+  </Card>
+</CardGroup>
+
+## Starting a New Conversation
+
+You can begin a fresh conversation at any point from the sidebar.
+
+<Steps>
+  <Step title="Open the sidebar">
+    Locate the sidebar on the left side of the window. It lists any existing sessions along with a **New Conversation** button at the top.
+  </Step>
+  <Step title="Click New Conversation">
+    Click the **+ New Conversation** button. The main chat area clears and Reina X is ready for your first message in the new session.
+  </Step>
+  <Step title="Type your opening message">
+    Click into the input bar at the bottom of the window and type your message. Press **Enter** to send it and begin the session.
+  </Step>
+</Steps>
+
+## Scrolling Through Chat History
+
+As your conversation grows, you can scroll through the entire thread in the main chat area.
+
+- **Scroll up** using your mouse wheel or trackpad to review earlier messages in the current session.
+- **Scroll down** to return to the most recent exchange — the view automatically snaps to the latest message whenever Reina X sends a new response.
+- Long responses are rendered in full inline; no expansion or click-through is needed.
+
+## Keyboard Shortcuts
+
+Reina X supports a small set of keyboard shortcuts to keep your hands on the keyboard while you work.
+
+| Action | Shortcut |
+|---|---|
+| Send message | `Enter` |
+| Insert a newline (multi-line input) | `Shift` + `Enter` |
+| Focus the input bar | `Ctrl` + `L` (Windows/Linux) / `Cmd` + `L` (macOS) |
+| Open Settings | `Ctrl` + `,` (Windows/Linux) / `Cmd` + `,` (macOS) |
+
+<Tip>
+  Use `Shift` + `Enter` when you want to paste or write a multi-paragraph prompt before sending. This is especially useful when you're supplying code snippets or detailed context for Reina X to work with.
+</Tip>
+
+## Keeping the Backend Running
+
+The Reina X desktop GUI communicates with a local FastAPI backend that must be running at `http://localhost:8000` for the assistant to respond.
+
+<Warning>
+  Do not close the terminal window where the backend is running. If the backend process stops, Reina X will display a connection error and will not be able to send or receive messages until the backend is restarted with `python main.py`.
+</Warning>
+
+If you accidentally close the terminal, simply reopen it, navigate to your project directory, and run `python main.py` again. The desktop window will reconnect automatically on the next message you send.
+
+<Note>
+  You can confirm the backend is live by visiting [http://localhost:8000/docs](http://localhost:8000/docs) in your browser — FastAPI's interactive documentation page will load if the server is running correctly.
+</Note>

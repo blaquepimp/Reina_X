@@ -1,0 +1,75 @@
+---
+title: "GET /health — Check Reina X Backend Status"
+sidebarTitle: "GET /health"
+description: "GET /health — returns the current status of the Reina X backend. Use this to verify the server is running before sending requests."
+---
+
+The `/health` endpoint lets you quickly check whether the Reina X backend is up and ready to accept requests. It requires no request body or parameters — you just call it and check the response. This makes it ideal for startup checks, automated scripts, or monitoring integrations that need to confirm the server is available before proceeding.
+
+## Endpoint
+
+```
+GET http://127.0.0.1:8000/health
+```
+
+## Request
+
+No request body, query parameters, or headers are required for this endpoint.
+
+## Response Body
+
+A successful request returns HTTP `200` with a JSON body containing the following fields:
+
+<ResponseField name="status" type="string">
+  The health status of the backend. Returns `"ok"` when the server is running and healthy.
+</ResponseField>
+
+<ResponseField name="version" type="string">
+  The currently running version of Reina X. This field is optional and may not be present in all builds.
+</ResponseField>
+
+## Example Request
+
+<CodeGroup>
+
+```bash cURL
+curl http://127.0.0.1:8000/health
+```
+
+```python Python
+import requests
+
+resp = requests.get("http://127.0.0.1:8000/health")
+print(resp.json())
+```
+
+</CodeGroup>
+
+## Example Response
+
+```json
+{ "status": "ok" }
+```
+
+If the version field is included, the response looks like this:
+
+```json
+{
+  "status": "ok",
+  "version": "1.2.0"
+}
+```
+
+## Troubleshooting
+
+<Note>
+  If the `/health` endpoint doesn't respond or returns a connection error, the Reina X backend is not running. Start it from the project directory with:
+
+  ```bash
+  python main.py
+  ```
+</Note>
+
+<Tip>
+  Use `/health` at the start of any script or automation that depends on the Reina X API. A quick check here saves you from cryptic connection errors later in your workflow.
+</Tip>

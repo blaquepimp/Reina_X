@@ -1,0 +1,48 @@
+---
+title: "Reina X: AI Desktop Assistant for Local Use"
+sidebarTitle: "Introduction"
+description: "Learn what Reina X is, how it works, and what you can do with this privacy-first local AI desktop assistant."
+---
+
+Reina X is an AI-powered desktop assistant that runs entirely on your own machine. Unlike cloud-based AI tools, Reina X keeps every conversation, setting, and model interaction local — nothing is sent to an external server unless you explicitly configure it that way. It's designed for users who want the power of a modern AI assistant without trading away privacy or control.
+
+## How Reina X Is Built
+
+Reina X is composed of two tightly integrated components that start together whenever you launch the application.
+
+**FastAPI Backend** — A lightweight API server that runs on `localhost:8000`. It handles all communication with your AI model, processes requests from the desktop interface, and exposes a local REST API you can also call directly if you want to build on top of Reina X.
+
+**Desktop GUI** — A native desktop window that serves as your primary interface. It connects to the local backend automatically at startup, so you always get a responsive, app-like experience without opening a browser.
+
+Both components are started with a single command, `python main.py`, which boots the backend first and then launches the desktop window once the server is ready.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Local AI Chat" icon="message-lines">
+    Send messages and receive AI responses directly inside the desktop window — no browser required.
+  </Card>
+  <Card title="Privacy-First" icon="shield-halved">
+    Reina X runs offline and locally by default. Your conversations stay on your machine.
+  </Card>
+  <Card title="Native Desktop Interface" icon="display">
+    A purpose-built desktop GUI gives you a clean, distraction-free environment for interacting with AI.
+  </Card>
+  <Card title="Configurable AI Model" icon="sliders">
+    Choose and configure the AI model that powers your assistant to match your hardware and use case.
+  </Card>
+  <Card title="Single Unified Launcher" icon="circle-play">
+    One command — `python main.py` — starts both the backend and the desktop. No separate processes to manage.
+  </Card>
+  <Card title="Local REST API" icon="code">
+    The FastAPI backend on port 8000 is accessible directly, so you can script or extend Reina X as needed.
+  </Card>
+</CardGroup>
+
+## The Unified Launcher
+
+Reina X is intentionally simple to start. Running `python main.py` from your project directory is all it takes. The launcher starts the Uvicorn server in the background, waits for it to become available, and then opens the desktop window. You never need to run the backend and GUI as separate commands — the launcher coordinates everything for you.
+
+<Note>
+  Keep the terminal window open while Reina X is running. The FastAPI backend process must stay alive for the desktop interface to function. Closing the terminal will shut down the backend and disconnect the GUI.
+</Note>
